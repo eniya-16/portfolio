@@ -1,0 +1,69 @@
+:root {
+  /* Purple-Violet-Pink Palette */
+  --clr-bg:          #0d0914;
+  --clr-bg2:         #130d1f;
+  --clr-bg3:         #1a1228;
+  --clr-card:        #1e1530;
+  --clr-card-hover:  #261c3a;
+
+  --clr-purple:      #9333ea;
+  --clr-violet:      #7c3aed;
+  --clr-pink:        #ec4899;
+  --clr-lavender:    #c084fc;
+  --clr-rose:        #f472b6;
+  --clr-soft:        #e879f9;
+
+  /* Gradients */
+  --grad-primary:    linear-gradient(135deg, #9333ea, #7c3aed, #ec4899);
+  --grad-subtle:     linear-gradient(135deg, rgba(147,51,234,0.15), rgba(236,72,153,0.15));
+  --grad-text:       linear-gradient(90deg, #c084fc, #e879f9, #f472b6);
+  --grad-border:     linear-gradient(135deg, #9333ea, #ec4899);
+
+  --clr-text:        #f5f0ff;
+  --clr-text2:       #c4b5fd;
+  --clr-text3:       #8b7db0;
+
+  --border:          rgba(147, 51, 234, 0.2);
+  --border-hover:    rgba(236, 72, 153, 0.45);
+  --glow:            rgba(147, 51, 234, 0.18);
+  --glow-pink:       rgba(236, 72, 153, 0.15);
+
+  --nav-bg:          rgba(13, 9, 20, 0.88);
+  --shadow:          0 8px 40px rgba(0,0,0,0.5);
+  --shadow-glow:     0 0 40px rgba(147,51,234,0.25);
+  --radius:          16px;
+  --radius-lg:       24px;
+}
+
+body.light {
+  --clr-bg:         #faf7ff;
+  --clr-bg2:        #f3edff;
+  --clr-bg3:        #ede4ff;
+  --clr-card:       #ffffff;
+  --clr-card-hover: #f8f3ff;
+
+  --clr-purple:     #7e22ce;
+  --clr-violet:     #6d28d9;
+  --clr-pink:       #db2777;
+  --clr-lavender:   #9333ea;
+  --clr-rose:       #e11d78;
+  --clr-soft:       #a21caf;
+
+  --grad-primary:   linear-gradient(135deg, #7e22ce, #6d28d9, #db2777);
+  --grad-subtle:    linear-gradient(135deg, rgba(126,34,206,0.08), rgba(219,39,119,0.08));
+  --grad-text:      linear-gradient(90deg, #7e22ce, #a21caf, #db2777);
+  --grad-border:    linear-gradient(135deg, #7e22ce, #db2777);
+
+  --clr-text:       #1a0a2e;
+  --clr-text2:      #4a2080;
+  --clr-text3:      #8b5cf6;
+
+  --border:         rgba(126,34,206,0.18);
+  --border-hover:   rgba(219,39,119,0.4);
+  --glow:           rgba(126,34,206,0.1);
+  --glow-pink:      rgba(219,39,119,0.08);
+
+  --nav-bg:         rgba(250,247,255,0.92);
+  --shadow:         0 8px 40px rgba(126,34,206,0.1);
+  --shadow-glow:    0 0 40px rgba(126,34,206,0.15);
+}

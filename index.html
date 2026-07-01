@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Eniya — Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syne:wght@600;700;800&family=Playfair+Display:ital,wght@1,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/variables.css"/>
+  <link rel="stylesheet" href="css/reset.css"/>
+  <link rel="stylesheet" href="css/animations.css"/>
+  <link rel="stylesheet" href="css/navbar.css"/>
+  <link rel="stylesheet" href="css/hero.css"/>
+  <link rel="stylesheet" href="css/sections.css"/>
+  
+
+  <style>
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+    /* ── NAVBAR OVERRIDES ── */
+    .navbar {
+      height: 68px;
+      border-bottom: 1px solid rgba(147,51,234,0.15);
+    }
+
+    .nav-logo {
+      font-size: 1.4rem;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-links {
+      gap: 2.8rem;
+    }
+
+    .nav-links a {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      color: rgba(196,181,244,0.65);
+      font-weight: 500;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #e879f9;
+    }
+
+    .nav-links a::after {
+      background: linear-gradient(90deg, #9333ea, #ec4899);
+    }
+
+    .theme-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid rgba(147,51,234,0.25);
+      font-size: 0.9rem;
+    }
+
+    .nav-resume {
+      background: linear-gradient(135deg, #9333ea, #ec4899);
+      color: #fff !important;
+      -webkit-text-fill-color: #fff !important;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .nav-resume:hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
+    }
+
+    /* ── PHOTO FIX ── */
+    .photo-frame {
+      position: relative;
+      max-width: 380px;
+      margin: 0 auto;
+    }
+
+    .photo-frame::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, #9333ea, #7c3aed, #ec4899);
+      z-index: 0;
+    }
+
+    .profile-img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      aspect-ratio: 4/5;
+      border-radius: 24px;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      border: 3px solid var(--clr-bg);
+    }
+
+    .photo-badge {
+      position: absolute;
+      bottom: 1.2rem;
+      right: -1rem;
+      z-index: 2;
+      background: var(--clr-card);
+      border: 1px solid rgba(147,51,234,0.3);
+      border-radius: 14px;
+      padding: 0.9rem 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+      backdrop-filter: blur(10px);
+    }
+
+    .badge-val {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #c084fc, #e879f9, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: block;
+      line-height: 1.2;
+    }
+
+    .badge-lbl {
+      font-size: 0.68rem;
+      color: var(--clr-text3);
+    }
+
+    /* About grid fix */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .photo-frame { max-width: 300px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+
+    <a href="#home" class="nav-logo">&lt;YN /&gt;</a>
+
+    <ul class="nav-links">
+      <li><a href="#about"      class="nav-link">About</a></li>
+      <li><a href="#skills"     class="nav-link">Skills</a></li>
+      <li><a href="#projects"   class="nav-link">Projects</a></li>
+      <li><a href="#experience" class="nav-link">Experience</a></li>
+      <li><a href="#contact"    class="nav-link">Contact</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">
+        <span class="theme-icon">☀️</span>
+      </button>
+      <a href="assets/resume.pdf" class="nav-resume" download>Resume ↓</a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#projects">Projects</a>
+  <a href="#experience">Experience</a>
+  <a href="#contact">Contact</a>
+  <a href="assets/resume.pdf" download>Download Resume</a>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     HERO
+════════════════════════════════════════ -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="hero-grid"></div>
+  </div>
+
+  <div class="hero-inner">
+    <!-- Left: text -->
+    <div class="hero-content">
+      <p class="hero-eyebrow">3rd Year · Computer Engineering</p>
+
+      <h1 class="hero-title">
+        Hi, I'm<br/>
+        <span class="grad-text">Eniya</span><br/>
+        <span id="typed"></span><span style="background:var(--grad-text);-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:blink 1s step-end infinite">|</span>
+      </h1>
+
+      <p class="hero-sub">
+        I build things for the web — clean, fast and purposeful.
+        Turning ideas into real, working software.
+      </p>
+
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">View My Work</a>
+        <a href="#contact"  class="btn btn-outline">Let's Talk</a>
+      </div>
+
+      <div class="hero-stats">
+        <div>
+          <span class="hero-stat-num">15+</span>
+          <p class="hero-stat-label">Projects</p>
+        </div>
+        <div>
+          <span class="hero-stat-num">2</span>
+          <p class="hero-stat-label">Internships</p>
+        </div>
+        <div>
+          <span class="hero-stat-num">500+</span>
+          <p class="hero-stat-label">DSA Solved</p>
+        </div>
+      </div>
+    </div>
+
+    
+  <div class="scroll-hint" aria-hidden="true">
+    <div class="scroll-line"></div>
+    <span>scroll</span>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     ABOUT
+════════════════════════════════════════ -->
+<section class="section section-alt" id="about">
+  <div class="container">
+    <div class="about-grid">
+
+      <!-- Photo — ONLY the img tag, no placeholder -->
+      <div class="reveal">
+        <div class="photo-frame">
+          <img
+            src="assets/images/profile.jpg"
+            alt="Your Name"
+            class="profile-img"
+          />
+          <div class="photo-badge">
+            <span style="font-size:1.4rem">🎓</span>
+            <div>
+              <span class="badge-val">3rd Year</span>
+              <span class="badge-lbl">CS Engineering</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Text -->
+      <div class="about-text reveal delay-2">
+        <p class="section-label">About Me</p>
+        <h2 class="section-title">
+          Engineer by degree,<br/>
+          <em style="font-family:'Playfair Display',serif;font-style:italic"
+              class="grad-text">builder by nature.</em>
+        </h2>
+        <div class="divider"></div>
+
+        <p>I'm a 3rd year Computer Engineering student obsessed with turning
+          ideas into real, working software. My journey started with a curious
+          "how does this work?" and turned into building full-stack apps,
+          winning hackathons, and contributing to open source.</p>
+
+        <p>I believe the best way to learn is to build. Whether it's a weekend
+          project or an internship deliverable, I bring the same energy —
+          clean code, good architecture, ship it.</p>
+
+        
+
+        <p class="section-label" style="margin-top:1.5rem">Stack</p>
+        <div class="pills">
+          <span class="pill">React</span>
+          <span class="pill">Node.js</span>
+          <span class="pill">Python</span>
+          <span class="pill">C++</span>
+          <span class="pill">MongoDB</span>
+          <span class="pill">MySQL</span>
+          <span class="pill">Git</span>
+          <span class="pill">Docker</span>
+          <span class="pill">Linux</span>
+          <span class="pill">REST APIs</span>
+          <span class="pill">Firebase</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     SKILLS
+════════════════════════════════════════ -->
+<section class="section" id="skills">
+  <div class="container">
+    <p class="section-label reveal">Skills</p>
+    <h2 class="section-title reveal">What I bring<br/>to every project.</h2>
+    <div class="divider reveal"></div>
+
+    <div class="skills-grid">
+      <div class="skill-cat reveal delay-1">
+        <div class="skill-icon">⚡</div>
+        <div class="skill-name">Frontend</div>
+        <div class="skill-desc">Responsive, accessible UIs that users love.</div>
+        <div class="chips">
+          <span class="chip">React</span><span class="chip">HTML5</span>
+          <span class="chip">CSS3</span><span class="chip">JavaScript</span>
+          <span class="chip">Tailwind</span>
+        </div>
+      </div>
+      <div class="skill-cat reveal delay-2">
+        <div class="skill-icon">🔧</div>
+        <div class="skill-name">Backend</div>
+        <div class="skill-desc">REST APIs, auth, server logic and databases.</div>
+        <div class="chips">
+          <span class="chip">Node.js</span><span class="chip">Express</span>
+          <span class="chip">Python</span><span class="chip">Flask</span>
+        </div>
+      </div>
+      <div class="skill-cat reveal delay-3">
+        <div class="skill-icon">🗄️</div>
+        <div class="skill-name">Databases</div>
+        <div class="skill-desc">Schema design, queries and data modelling.</div>
+        <div class="chips">
+          <span class="chip">MongoDB</span><span class="chip">MySQL</span>
+          <span class="chip">Firebase</span><span class="chip">SQL</span>
+        </div>
+      </div>
+      <div class="skill-cat reveal delay-1">
+        <div class="skill-icon">🧠</div>
+        <div class="skill-name">DSA & CS Core</div>
+        <div class="skill-desc">Algorithms, complexity, OS, CN, DBMS.</div>
+        <div class="chips">
+          <span class="chip">C++</span><span class="chip">DSA</span>
+          <span class="chip">OS</span><span class="chip">CN</span>
+        </div>
+      </div>
+      <div class="skill-cat reveal delay-2">
+        <div class="skill-icon">🚀</div>
+        <div class="skill-name">DevOps</div>
+        <div class="skill-desc">Git, Docker, Linux and CI/CD basics.</div>
+        <div class="chips">
+          <span class="chip">Git</span><span class="chip">Docker</span>
+          <span class="chip">Linux</span><span class="chip">CI/CD</span>
+        </div>
+      </div>
+      <div class="skill-cat reveal delay-3">
+        <div class="skill-icon">🤖</div>
+        <div class="skill-name">Learning Now</div>
+        <div class="skill-desc">Expanding into ML, AWS and TypeScript.</div>
+        <div class="chips">
+          <span class="chip">ML</span><span class="chip">AWS</span>
+          <span class="chip">TypeScript</span><span class="chip">Next.js</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bars-grid reveal" style="margin-top:3rem">
+      <div class="bar-item">
+        <div class="bar-head"><span class="bar-name">JavaScript / React</span><span class="bar-pct">85%</span></div>
+        <div class="bar-track"><div class="bar-fill" data-w="85"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-head"><span class="bar-name">Node.js / Express</span><span class="bar-pct">78%</span></div>
+        <div class="bar-track"><div class="bar-fill" data-w="78"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-head"><span class="bar-name">C++ / DSA</span><span class="bar-pct">82%</span></div>
+        <div class="bar-track"><div class="bar-fill" data-w="82"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-head"><span class="bar-name">Python</span><span class="bar-pct">75%</span></div>
+        <div class="bar-track"><div class="bar-fill" data-w="75"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-head"><span class="bar-name">MongoDB / SQL</span><span class="bar-pct">70%</span></div>
+        <div class="bar-track"><div class="bar-fill" data-w="70"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-head"><span class="bar-name">Docker / DevOps</span><span class="bar-pct">60%</span></div>
+        <div class="bar-track"><div class="bar-fill" data-w="60"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     PROJECTS
+════════════════════════════════════════ -->
+<section class="section section-alt" id="projects">
+  <div class="container">
+    <p class="section-label reveal">Projects</p>
+    <h2 class="section-title reveal">Things I've shipped.</h2>
+    <div class="divider reveal"></div>
+
+    <div class="filter-row reveal">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="fullstack">Full-Stack</button>
+      <button class="filter-btn" data-filter="frontend">Frontend</button>
+      <button class="filter-btn" data-filter="backend">Backend</button>
+      <button class="filter-btn" data-filter="ml">ML / Python</button>
+    </div>
+
+    <div class="proj-grid">
+
+      <div class="proj-card reveal" data-cat="fullstack">
+        <div class="proj-thumb" style="background:linear-gradient(135deg,#3b0764,#7e22ce,#be185d)">
+          🛒<span class="proj-badge">Featured</span>
+        </div>
+        <div class="proj-body">
+          <div class="proj-tags">
+            <span class="proj-tag">React</span><span class="proj-tag">Node.js</span>
+            <span class="proj-tag">MongoDB</span><span class="proj-tag">Stripe</span>
+          </div>
+          <div class="proj-name">E-Commerce Platform</div>
+          <div class="proj-desc">Full-stack shop with cart, JWT auth, Stripe payments and admin dashboard. Built solo in 3 weeks.</div>
+          <div class="proj-footer">
+            <a href="#" class="proj-link">
+              <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              Live
+            </a>
+            <a href="#" class="proj-link">
+              <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-card reveal delay-1" data-cat="fullstack">
+        <div class="proj-thumb" style="background:linear-gradient(135deg,#1e1b4b,#4c1d95,#831843)">💬</div>
+        <div class="proj-body">
+          <div class="proj-tags">
+            <span class="proj-tag">Socket.io</span><span class="proj-tag">React</span>
+            <span class="proj-tag">Express</span>
+          </div>
+          <div class="proj-name">Real-Time Chat App</div>
+          <div class="proj-desc">WebSocket chat with rooms, typing indicators, online status and message history.</div>
+          <div class="proj-footer">
+            <a href="#" class="proj-link"><svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Live</a>
+            <a href="#" class="proj-link"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-card reveal delay-2" data-cat="ml">
+        <div class="proj-thumb" style="background:linear-gradient(135deg,#2d1b69,#7c3aed,#db2777)">🤖</div>
+        <div class="proj-body">
+          <div class="proj-tags">
+            <span class="proj-tag">Python</span><span class="proj-tag">scikit-learn</span>
+            <span class="proj-tag">Flask</span>
+          </div>
+          <div class="proj-name">ML Expense Classifier</div>
+          <div class="proj-desc">Auto-categorizes expenses from SMS bank data using a trained classifier. Flask REST API + React dashboard.</div>
+          <div class="proj-footer">
+            <a href="#" class="proj-link"><svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Live</a>
+            <a href="#" class="proj-link"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-card reveal delay-1" data-cat="backend">
+        <div class="proj-thumb" style="background:linear-gradient(135deg,#1a0533,#6d28d9,#9d174d)">🔐</div>
+        <div class="proj-body">
+          <div class="proj-tags">
+            <span class="proj-tag">Node.js</span><span class="proj-tag">JWT</span>
+            <span class="proj-tag">MongoDB</span>
+          </div>
+          <div class="proj-name">Auth Microservice</div>
+          <div class="proj-desc">Production-grade auth with JWT, refresh tokens, RBAC and rate limiting.</div>
+          <div class="proj-footer">
+            <a href="#" class="proj-link"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>GitHub</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     EXPERIENCE
+════════════════════════════════════════ -->
+<section class="section" id="experience">
+  <div class="container">
+    <p class="section-label reveal">Journey</p>
+    <h2 class="section-title reveal">Experience &<br/>Education.</h2>
+    <div class="divider reveal"></div>
+
+    <div class="timeline">
+
+      <div class="tl-item reveal">
+        <div class="tl-dot-col"><div class="tl-dot"></div></div>
+        <div class="tl-box">
+          <div class="tl-date">Jun 2024 – Aug 2024</div>
+          <div class="tl-role">Software Development Intern</div>
+          <div class="tl-company">TechStartup Pvt. Ltd. · Mumbai</div>
+          <div class="tl-desc">Built REST APIs for the core product. Improved query performance by 30% through indexing and Redis caching. Team of 4 using Git + Jira.</div>
+          <div class="pills" style="margin-top:1rem">
+            <span class="pill">Node.js</span><span class="pill">MongoDB</span><span class="pill">Redis</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item reveal delay-1">
+        <div class="tl-dot-col"><div class="tl-dot"></div></div>
+        <div class="tl-box">
+          <div class="tl-date">Dec 2023 – Feb 2024</div>
+          <div class="tl-role">Frontend Developer Intern</div>
+          <div class="tl-company">WebAgency Co. · Remote</div>
+          <div class="tl-desc">Built responsive React UI components for client projects. Delivered pixel-perfect interfaces in collaboration with the design team.</div>
+          <div class="pills" style="margin-top:1rem">
+            <span class="pill">React</span><span class="pill">Tailwind</span><span class="pill">Figma</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item reveal delay-2">
+        <div class="tl-dot-col"><div class="tl-dot"></div></div>
+        <div class="tl-box">
+          <div class="tl-date">2022 – Present</div>
+          <div class="tl-role">B.Tech — Computer Engineering</div>
+          <div class="tl-company">Your University · Mumbai</div>
+          <div class="tl-desc">Core: OS, DBMS, CN, DSA, System Design. Active coding club member. 2nd place at college hackathon 2024. CGPA: 8.5 / 10.</div>
+          <div class="pills" style="margin-top:1rem">
+            <span class="pill">C++</span><span class="pill">DBMS</span>
+            <span class="pill">OS</span><span class="pill">CN</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     CONTACT
+════════════════════════════════════════ -->
+<section class="section section-alt" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+
+      <div class="reveal">
+        <p class="section-label">Contact</p>
+        <h2 class="section-title">
+          Let's build<br/>
+          <em style="font-family:'Playfair Display',serif" class="grad-text">something great.</em>
+        </h2>
+        <div class="divider"></div>
+        <p style="color:var(--clr-text2);line-height:1.75;margin-bottom:2rem">
+          Open to internships, collabs, freelance or just a good chat about tech. Reach out!
+        </p>
+
+        <div class="contact-links">
+          <a href="mailto:you@email.com" class="c-link">
+            <div class="c-icon">
+              <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+            </div>
+            <div><div class="c-lbl">Email</div><div class="c-val">you@email.com</div></div>
+          </a>
+          <a href="https://linkedin.com/in/yourprofile" target="_blank" class="c-link">
+            <div class="c-icon">
+              <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </div>
+            <div><div class="c-lbl">LinkedIn</div><div class="c-val">linkedin.com/in/yourprofile</div></div>
+          </a>
+          <a href="https://github.com/yourusername" target="_blank" class="c-link">
+            <div class="c-icon">
+              <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            </div>
+            <div><div class="c-lbl">GitHub</div><div class="c-val">github.com/yourusername</div></div>
+          </a>
+        </div>
+      </div>
+
+      <div class="c-form reveal delay-2">
+        <form id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Name</label>
+              <input class="form-input" type="text" name="name" placeholder="Jane Smith" required/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input class="form-input" type="email" name="email" placeholder="jane@example.com" required/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Subject</label>
+            <input class="form-input" type="text" name="subject" placeholder="Internship / Collab / Just saying hi"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message</label>
+            <textarea class="form-textarea" name="message" placeholder="Tell me about it..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">
+            Send Message →
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     FOOTER
+════════════════════════════════════════ -->
+<footer>
+  <p>Built by  <strong style="background:var(--grad-text);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Eniya</strong> · 2025</p>
+  <div class="footer-links">
+    <a href="https://github.com/yourusername" target="_blank">GitHub</a>
+    <a href="https://linkedin.com/in/yourprofile" target="_blank">LinkedIn</a>
+    <a href="assets/resume.pdf" download>Resume</a>
+  </div>
+  <p>Made with 💜</p>
+</footer>
+
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
